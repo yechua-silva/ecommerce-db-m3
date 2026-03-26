@@ -32,10 +32,10 @@ CREATE TABLE products (
     image_url VARCHAR(255),
     active BOOLEAN DEFAULT TRUE,
     FOREIGN KEY (category_id) REFERENCES categories(id)
-)
+);
 
-CREATE INDEX idx_products_name ON products(id);
-CREATE INDEX idx_products_category_id ON categories(id);
+CREATE INDEX idx_products_name ON products(name);
+CREATE INDEX idx_products_category_id ON products(category_id);
 
 
 -- creacion de tabla inventory
@@ -43,7 +43,7 @@ CREATE TABLE inventory (
     id SERIAL PRIMARY KEY,
     product_id INTEGER NOT NULL,
     quantity INTEGER NOT NULL CHECK(quantity >= 0),
-    movement VARCHAR(10) NOT NULL CHECK CHECK(movement IN ('entrada', 'salida', 'ajuste')),
+    movement VARCHAR(10) NOT NULL CHECK(movement IN ('entrada', 'salida', 'ajuste')),
     notes TEXT,
     created_at TIMESTAMP DEFAULT NOW(),
     FOREIGN KEY (product_id) REFERENCES products(id)
@@ -61,7 +61,7 @@ CREATE TABLE orders (
 );
 
 CREATE INDEX idx_orders_customer_id ON orders(customer_id);
-CREATE INDEX idx_orders_created_at ON orders(created_at):
+CREATE INDEX idx_orders_created_at ON orders(created_at);
 
 
 -- creacion de tabal order_items
@@ -72,8 +72,8 @@ CREATE TABLE order_items (
     quantity INTEGER NOT NULL CHECK (quantity > 0),
     unit_price NUMERIC(10,2) NOT NULL CHECK (unit_price > 0),
     FOREIGN KEY (order_id) REFERENCES orders(id),
-    FOREIGN KEY (product_id) REFERENCES products(id),
-)
+    FOREIGN KEY (product_id) REFERENCES products(id)
+);
 
 
 -- creacion de tabla payments 
@@ -84,5 +84,5 @@ CREATE TABLE payments (
     amount NUMERIC(12,2) NOT NULL CHECK (amount > 0),
     paid_at TIMESTAMP DEFAULT NOW(),
     FOREIGN KEY (order_id) REFERENCES orders(id)
-)
+);
 
